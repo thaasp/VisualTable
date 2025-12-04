@@ -1,0 +1,194 @@
+{
+    "dataRoles": [
+        {
+            "displayName": "Data Fields",
+            "name": "values",
+            "kind": "GroupingOrMeasure",
+            "displayNameKey": "Visual_DataFields"
+        }
+    ],
+    "objects": {
+        "tableSettings": {
+            "properties": {
+                "previewLimit": {
+                    "type": { "numeric": true }
+                },
+                "columnWidth": {
+                    "type": { "numeric": true }
+                },
+                "columnWidthMode": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "auto", "displayName": "Auto" },
+                            { "value": "fixed", "displayName": "Fixed Width" },
+                            { "value": "equal", "displayName": "Equal Distribution" }
+                        ]
+                    }
+                },
+                "rowHeight": {
+                    "type": { "numeric": true }
+                },
+                "showGridLines": {
+                    "type": { "bool": true }
+                },
+                "gridLineColor": {
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "alternateRowColor": {
+                    "type": { "bool": true }
+                },
+                "alternateRowColorValue": {
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "textWrap": {
+                    "type": { "bool": true }
+                },
+                "showGrandTotal": {
+                    "type": { "bool": true }
+                },
+                "grandTotalPosition": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "bottom", "displayName": "Bottom" },
+                            { "value": "top", "displayName": "Top (after headers)" }
+                        ]
+                    }
+                }
+            }
+        },
+        "headerSettings": {
+            "properties": {
+                "fontSize": {
+                    "type": { "numeric": true }
+                },
+                "fontFamily": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "Segoe UI", "displayName": "Segoe UI" },
+                            { "value": "Arial", "displayName": "Arial" },
+                            { "value": "Calibri", "displayName": "Calibri" },
+                            { "value": "Verdana", "displayName": "Verdana" },
+                            { "value": "Tahoma", "displayName": "Tahoma" },
+                            { "value": "Times New Roman", "displayName": "Times New Roman" },
+                            { "value": "Courier New", "displayName": "Courier New" }
+                        ]
+                    }
+                },
+                "fontColor": {
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "backgroundColor": {
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "bold": {
+                    "type": { "bool": true }
+                },
+                "alignment": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "left", "displayName": "Left" },
+                            { "value": "center", "displayName": "Center" },
+                            { "value": "right", "displayName": "Right" }
+                        ]
+                    }
+                },
+                "orientation": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "horizontal", "displayName": "Horizontal (0°)" },
+                            { "value": "vertical", "displayName": "Vertical (letter by letter)" },
+                            { "value": "angle", "displayName": "Angled (custom angle)" }
+                        ]
+                    }
+                },
+                "rotationAngle": {
+                    "type": { "numeric": true }
+                },
+                "verticalAlignment": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "top", "displayName": "Top" },
+                            { "value": "middle", "displayName": "Middle" },
+                            { "value": "bottom", "displayName": "Bottom" }
+                        ]
+                    }
+                }
+            }
+        },
+        "cellSettings": {
+            "properties": {
+                "fontSize": {
+                    "type": { "numeric": true }
+                },
+                "fontFamily": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "Segoe UI", "displayName": "Segoe UI" },
+                            { "value": "Arial", "displayName": "Arial" },
+                            { "value": "Calibri", "displayName": "Calibri" },
+                            { "value": "Verdana", "displayName": "Verdana" },
+                            { "value": "Tahoma", "displayName": "Tahoma" },
+                            { "value": "Times New Roman", "displayName": "Times New Roman" },
+                            { "value": "Courier New", "displayName": "Courier New" }
+                        ]
+                    }
+                },
+                "fontColor": {
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "backgroundColor": {
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "alignment": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "left", "displayName": "Left" },
+                            { "value": "center", "displayName": "Center" },
+                            { "value": "right", "displayName": "Right" }
+                        ]
+                    }
+                },
+                "padding": {
+                    "type": { "numeric": true }
+                },
+                "numberFormat": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "en-US", "displayName": "1,000.00 (US/UK)" },
+                            { "value": "da-DK", "displayName": "1.000,00 (DK/EU)" },
+                            { "value": "de-DE", "displayName": "1.000,00 (DE)" },
+                            { "value": "fr-FR", "displayName": "1 000,00 (FR)" },
+                            { "value": "none", "displayName": "1000 (No separators)" }
+                        ]
+                    }
+                },
+                "decimalPlaces": {
+                    "type": { "numeric": true }
+                }
+            }
+        }
+    },
+    "dataViewMappings": [
+        {
+            "table": {
+                "rows": {
+                    "for": {
+                        "in": "values"
+                    },
+                    "dataReductionAlgorithm": {
+                        "window": {
+                            "count": 30000
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "privileges": [
+        {
+            "name": "ExportContent",
+            "essential": true
+        }
+    ],
+    "supportsMultiVisualSelection": false
+}

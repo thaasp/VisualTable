@@ -1,0 +1,25 @@
+{
+    "visual": {
+        "name": "tableDisplayVisual",
+        "displayName": "Table Display",
+        "guid": "tableDisplayVisual705AC76BAD7B4C78B79A06DCAB731E9E",
+        "visualClassName": "Visual",
+        "version": "1.0.0.0",
+        "description": "A table visual with precise column width control, sorting, angled headers, and comprehensive formatting options.",
+        "supportUrl": "https://github.com",
+        "gitHubUrl": "https://github.com"
+    },
+    "apiVersion": "5.3.0",
+    "author": {
+        "name": "Giulio",
+        "email": "giulio@example.com"
+    },
+    "assets": {
+        "icon": "assets/icon.png"
+    },
+    "externalJS": null,
+    "style": "style/visual.less",
+    "capabilities": "capabilities.json",
+    "dependencies": null,
+    "stringResources": []
+}

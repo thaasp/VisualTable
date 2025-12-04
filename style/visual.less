@@ -1,0 +1,296 @@
+/* Excel Export Table Visual Styles */
+
+.excel-export-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+/* Header & Footer containers */
+.header-container,
+.footer-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e0e0e0;
+    flex-shrink: 0;
+    gap: 12px;
+}
+
+.footer-container {
+    border-bottom: none;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* Row count display */
+.row-count {
+    font-size: 12px;
+    color: #666;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.count-badge {
+    display: inline-block;
+    background: #217346;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 11px;
+}
+
+.count-badge.total-badge {
+    background: #0066cc;
+}
+
+.export-note {
+    font-size: 10px;
+    color: #28a745;
+    font-style: italic;
+    margin-top: 2px;
+}
+
+/* Loading indicator */
+.loading-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px;
+    background: #e3f2fd;
+    color: #1976d2;
+    font-size: 12px;
+    border-radius: 4px;
+    margin: 8px 12px;
+}
+
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #bbdefb;
+    border-top-color: #1976d2;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Grand total row */
+.grand-total-row td {
+    border-top: 2px solid rgba(0,0,0,0.2) !important;
+}
+
+/* Export button */
+.export-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: #217346;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+    
+    &:hover:not(:disabled) {
+        background: #1a5c38;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+    
+    &:active:not(:disabled) {
+        transform: scale(0.98);
+    }
+    
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.8;
+    }
+}
+
+/* Table container */
+.table-container {
+    flex: 1;
+    overflow: auto;
+    position: relative;
+}
+
+/* Data table */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    
+    thead {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        
+        th {
+            padding: 10px 8px;
+            text-align: left;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            border-bottom: 2px solid rgba(0,0,0,0.1);
+            position: relative;
+            box-sizing: border-box;
+            
+            &::after {
+                content: "";
+                position: absolute;
+                right: 0;
+                top: 25%;
+                height: 50%;
+                width: 1px;
+                background: rgba(255,255,255,0.3);
+            }
+            
+            &:last-child::after {
+                display: none;
+            }
+        }
+        
+        /* Vertical header styling */
+        th.vertical-header {
+            white-space: pre-line;
+            line-height: 1.1;
+            text-align: center;
+        }
+        
+        /* Angled header styling */
+        th.angled-header {
+            position: relative;
+            overflow: visible !important;
+            
+            > div {
+                position: absolute;
+                bottom: 8px;
+                left: 8px;
+            }
+        }
+        
+        /* Sortable header styling */
+        th.sortable-header {
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.15s ease;
+            
+            &:hover {
+                filter: brightness(1.1);
+            }
+            
+            &:active {
+                filter: brightness(0.95);
+            }
+        }
+        
+        .sort-indicator {
+            font-size: 10px;
+            opacity: 0.9;
+            min-width: 12px;
+            text-align: center;
+        }
+    }
+    
+    tbody {
+        tr {
+            transition: background-color 0.15s ease;
+            
+            &:hover {
+                background-color: #e8f5e9 !important;
+            }
+        }
+        
+        td {
+            padding: 6px 8px;
+            vertical-align: middle;
+            box-sizing: border-box;
+        }
+    }
+}
+
+/* No data message */
+.no-data-message {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    text-align: center;
+    color: #888;
+    padding: 40px 20px;
+    
+    svg {
+        margin-bottom: 16px;
+        opacity: 0.4;
+        color: #666;
+    }
+    
+    p {
+        margin: 0 0 8px 0;
+        font-size: 14px;
+        font-weight: 600;
+        color: #555;
+    }
+    
+    span {
+        font-size: 12px;
+        color: #888;
+    }
+}
+
+/* Scrollbar styling */
+.table-container::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 5px;
+    border: 2px solid #f1f1f1;
+    
+    &:hover {
+        background: #a8a8a8;
+    }
+}
+
+.table-container::-webkit-scrollbar-corner {
+    background: #f1f1f1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+    .header-container,
+    .footer-container {
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px;
+    }
+    
+    .export-button {
+        width: 100%;
+    }
+}
